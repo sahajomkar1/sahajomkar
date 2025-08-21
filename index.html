@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahaj Omkar | Portfolio</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body,html {height:100%; overflow-x:hidden; color:#fff; background:#0f0f1a;}
+    canvas {position:fixed; top:0; left:0; z-index:-1;}
+
+    header {text-align:center; padding:120px 20px 80px;}
+    header h1 {font-size:3rem; font-weight:700; margin-bottom:10px;}
+    header p {font-size:1.2rem; color:#ccc;}
+
+    nav {position:sticky; top:0; background:#1b1b2f; display:flex; justify-content:center; gap:30px; padding:15px; z-index:10;}
+    nav a {text-decoration:none; color:#fff; font-weight:500; transition:0.3s;}
+    nav a:hover {color:#00bcd4;}
+
+    section {padding:100px 20px; max-width:1100px; margin:auto; text-align:center;}
+    section h2 {font-size:2.2rem; margin-bottom:50px; color:#00bcd4;}
+
+    .about p {font-size:1.1rem; color:#ddd; line-height:1.7;}
+
+    .projects {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+    .project-card {background:#1e1e2f; padding:25px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.3); transition:transform .3s ease, box-shadow .3s ease;}
+    .project-card:hover {transform:translateY(-10px); box-shadow:0 8px 20px rgba(0,0,0,0.5);}
+    .project-card h3 {margin-bottom:10px; color:#00bcd4;}
+
+    .contact form {max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px;}
+    .contact input, .contact textarea {padding:15px; border:none; border-radius:8px; background:#2a2a40; color:#fff;}
+    .contact button {padding:15px; background:#00bcd4; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; transition:.3s;}
+    .contact button:hover {background:#0097a7;}
+
+    footer {background:#111; padding:30px; text-align:center;}
+    footer p {color:#777; margin-bottom:15px;}
+    .social-icons {display:flex; justify-content:center; gap:25px;}
+    .social-icons a {color:#fff; font-size:1.5rem; transition:0.3s;}
+    .social-icons a:hover {color:#00bcd4;}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://kit.fontawesome.com/2d3b77f6f0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header>
+    <h1>Sahaj Omkar</h1>
+    <p>Web Developer | Designer | Creator</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm Sahaj Omkar, a passionate web developer focused on building modern, responsive, and creative websites. I love blending design with technology to create impactful user experiences.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio showcasing my projects and skills using HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="project-card">
+        <h3>Responsive UI</h3>
+        <p>A modern responsive user interface design template built with Flexbox and Grid.</p>
+      </div>
+      <div class="project-card">
+        <h3>Interactive 3D Background</h3>
+        <p>A dynamic Three.js background to make portfolio sites visually engaging.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Sahaj Omkar | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="mailto:youremail@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('bg'), antialias:true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.position.z = 5;
+
+    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+    const material = new THREE.MeshStandardMaterial({color:0x00bcd4, wireframe:true});
+    const torusKnot = new THREE.Mesh(geometry, material);
+    scene.add(torusKnot);
+
+    const pointLight = new THREE.PointLight(0xffffff, 1);
+    pointLight.position.set(5,5,5);
+    scene.add(pointLight);
+
+    function animate(){
+      requestAnimationFrame(animate);
+      torusKnot.rotation.x += 0.01;
+      torusKnot.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+      camera.aspect = window.innerWidth/window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
